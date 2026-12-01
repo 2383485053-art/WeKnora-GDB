@@ -53,4 +53,8 @@ export const SYSTEM_ADMIN_SETTINGS_SECTIONS = new Set([
   'runtime-queues',
   'platform-api-keys',
   'system-audit-log',
+  // GoldenDB 定制:模型信息与调整仅总管理员(系统管理员)可见,
+  // 公用账号不展示任何模型相关页面(含各功能默认模型回退配置)。
+  'models',
+  'defaults',
 ])

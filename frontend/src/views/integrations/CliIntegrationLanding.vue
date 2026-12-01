@@ -104,6 +104,6 @@ const examples = [
 
 const copy = (command: string) => copyWithToast(command, 'integrations.cli.copied')
 const openDocs = () => {
-    /* GoldenDB FAQ 定制:不外跳 GitHub */
+    /* Agent智能防火墙 定制:不外跳 GitHub */
 }
 </script>

@@ -270,7 +270,7 @@ const troubleshootingDocsURL = docsUrl('troubleshootingMigrations')
 // paste it manually. Body is intentionally minimal — the bug template will fill
 // in the rest. Encode aggressively to survive newlines / quotes.
 const reportIssueURL = computed(() => {
-  const base = '' /* GoldenDB FAQ 定制:不外跳 GitHub issues */
+  const base = '' /* Agent智能防火墙 定制:不外跳 GitHub issues */
   const params = new URLSearchParams({
     template: 'bug_report.yml',
     title: '[Bug]: Database migration failed at startup',

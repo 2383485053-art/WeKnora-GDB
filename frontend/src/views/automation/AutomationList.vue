@@ -11,7 +11,7 @@
             :placeholder="t('menu.search')" :aria-label="t('menu.search')" clearable>
             <template #prefix-icon><t-icon name="search" size="16px" /></template>
           </t-input>
-          <t-button variant="text" theme="default" size="small" class="automation-page__add" @click="startCreate">
+          <t-button v-if="authStore.hasRole('contributor')" variant="text" theme="default" size="small" class="automation-page__add" @click="startCreate">
             <template #icon><t-icon name="add" size="16px" /></template>
             {{ t('automation.add') }}
           </t-button>
@@ -83,7 +83,7 @@
             </button>
           </div>
         </article>
-        <button type="button" class="automation-card automation-card--add" @click="startCreate">
+        <button v-if="authStore.hasRole('contributor')" type="button" class="automation-card automation-card--add" @click="startCreate">
           <span class="automation-card--add__icon" aria-hidden="true"><t-icon name="add" /></span>
           <span class="automation-card--add__label">{{ t('automation.add') }}</span>
           <span class="automation-card--add__hint">{{ t('automation.addHint') }}</span>
@@ -120,10 +120,12 @@ import AutomationStatusTag from './AutomationStatusTag.vue'
 import ChatActionIcon from '@/components/ChatActionIcon.vue'
 import ResourceIcon from '@/components/icons/ResourceIcon.vue'
 import AssistantCreateDialog from '@/components/assistant/AssistantCreateDialog.vue'
+import { useAuthStore } from '@/stores/auth'
 
 const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
+const authStore = useAuthStore()
 
 const automations = ref<Automation[]>([])
 const loading = ref(true)

@@ -2443,10 +2443,10 @@ const downloadExampleOptions = computed(() => [
 // 示例数据
 const exampleData: FAQEntryPayload[] = [
   {
-    standard_question: '什么是 GoldenDB FAQ？',
-    answers: ['GoldenDB FAQ 是一个智能知识库管理系统', '它支持多种知识库类型和导入方式'],
-    similar_questions: ['GoldenDB FAQ 是什么？', '介绍一下 GoldenDB FAQ'],
-    negative_questions: ['这不是 GoldenDB FAQ', '与 GoldenDB FAQ 无关'],
+    standard_question: '什么是 Agent智能防火墙？',
+    answers: ['Agent智能防火墙 是一个智能知识库管理系统', '它支持多种知识库类型和导入方式'],
+    similar_questions: ['Agent智能防火墙 是什么？', '介绍一下 Agent智能防火墙'],
+    negative_questions: ['这不是 Agent智能防火墙', '与 Agent智能防火墙 无关'],
     tag_name: '产品介绍',
   },
   {

@@ -362,7 +362,7 @@ export default {
     attachmentStillProcessing: '附件 {name} 仍在解析，请稍候'
   },
   createChat: {
-    title: 'Hi，我是GoldenDB FAQ，为你解答关于goldendb的一切',
+    title: 'Hi，我是Agent智能防火墙，为你解答关于goldendb的一切',
     newSessionTitle: '新会话',
     openProject: '选择项目',
     clearProject: '取消绑定',

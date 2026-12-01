@@ -14,6 +14,7 @@ test('phone login puts the form before the showcase and reserves room for the he
   assert.match(tabletStyles, /\.form-section\s*\{[\s\S]*?order:\s*-1;/)
 })
 
-test('narrow login headers use icon-only links to avoid overlapping the logo', () => {
-  assert.match(phoneStyles, /\.header-links\s*\{[\s\S]*?\.link-text\s*\{\s*display:\s*none;/)
+test('narrow login headers keep the logo and omit the language picker', () => {
+  assert.match(phoneStyles, /\.header-logo \.logo-image\s*\{/)
+  assert.doesNotMatch(source, /class="language-switch"/)
 })

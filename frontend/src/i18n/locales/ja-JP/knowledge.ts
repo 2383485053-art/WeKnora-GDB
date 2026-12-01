@@ -820,7 +820,7 @@ export default {
       systemActor: 'システム',
       actorWithAPIKey: '{actor} · API Key · {name}',
       actorAPIKey: 'API Key · {name}',
-      viaAssistant: 'GoldenDB FAQ アシスタント経由',
+      viaAssistant: 'Agent智能防火墙 アシスタント経由',
       knowledgeBase: 'ナレッジベース',
       countItems: '{count}件',
       titleWithCount: '{title}ほか{count}件',
@@ -1693,8 +1693,8 @@ export default {
           desc: 'PaddleOCR-VL Cloud API'
         },
         weknoracloud: {
-          name: 'GoldenDB FAQ Cloud',
-          desc: 'GoldenDB FAQ Cloudによるドキュメント解析'
+          name: 'Agent智能防火墙 Cloud',
+          desc: 'Agent智能防火墙 Cloudによるドキュメント解析'
         },
         markitdown: {
           name: 'MarkItDown',

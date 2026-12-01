@@ -107,8 +107,8 @@ export default {
           desc: 'Microsoft MarkItDown 文件轉換工具（支援 PDF/Office/HTML 等）'
         },
         weknoracloud: {
-          name: 'GoldenDB FAQ Cloud',
-          desc: '使用 GoldenDB FAQ Cloud 進行文件解析'
+          name: 'Agent智能防火墙 Cloud',
+          desc: '使用 Agent智能防火墙 Cloud 進行文件解析'
         },
         paddleocr_vl_cloud: {
           name: 'PaddleOCR-VL Cloud',
@@ -884,7 +884,7 @@ export default {
       systemActor: '系統觸發',
       actorWithAPIKey: '{actor} · API Key · {name}',
       actorAPIKey: 'API Key · {name}',
-      viaAssistant: '經 GoldenDB FAQ 助手',
+      viaAssistant: '經 Agent智能防火墙 助手',
       knowledgeBase: '知識庫',
       countItems: '共 {count} 項',
       titleWithCount: '{title} 等 {count} 項',

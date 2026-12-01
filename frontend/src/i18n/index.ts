@@ -2,7 +2,7 @@ import { watch } from 'vue'
 import { createI18n } from 'vue-i18n'
 import { isEmbedPage } from '../utils/authRefresh.ts'
 import { pluralRules } from './pluralizationRules.ts'
-import { BUILT_IN_DEFAULT, resolveDefaultLocale } from './resolveDefaultLocale.ts'
+import { BUILT_IN_DEFAULT } from './resolveDefaultLocale.ts'
 
 export const SUPPORTED_MAIN_LOCALES = [
   'zh-CN',
@@ -48,17 +48,6 @@ export function normalizeMainLocale(raw?: string | null): SupportedMainLocale {
   return BUILT_IN_DEFAULT as SupportedMainLocale
 }
 
-function readStoredLocale(): string | null {
-  try {
-    if (typeof localStorage !== 'undefined' && typeof localStorage.getItem === 'function') {
-      return localStorage.getItem('locale')
-    }
-  } catch {
-    // localStorage may be unavailable in restricted/private contexts or Node tests.
-  }
-  return null
-}
-
 function writeStoredLocale(locale: string): void {
   try {
     if (typeof localStorage !== 'undefined' && typeof localStorage.setItem === 'function') {
@@ -69,15 +58,6 @@ function writeStoredLocale(locale: string): void {
   }
 }
 
-function resolveInitialLocale(): SupportedMainLocale {
-  const runtimeDefault =
-    typeof window !== 'undefined' ? window.__RUNTIME_CONFIG__?.DEFAULT_LOCALE : undefined
-  const viteEnv = (import.meta as { env?: Record<string, string | undefined> }).env
-  const initial =
-    readStoredLocale() || resolveDefaultLocale(runtimeDefault, viteEnv?.VITE_DEFAULT_LOCALE)
-  return normalizeMainLocale(initial)
-}
-
 function isEmbedSurface(): boolean {
   if (isEmbedPage()) return true
   if (typeof document !== 'undefined' && typeof document.getElementById === 'function') {
@@ -86,11 +66,16 @@ function isEmbedSurface(): boolean {
   return false
 }
 
-const savedLocale = resolveInitialLocale()
+function isMainAppPage(): boolean {
+  return typeof window !== 'undefined' && !isEmbedSurface()
+}
+
+// Agent智能防火墙主界面固定使用简体中文，widget 独立选择语言。
+const MAIN_LOCALE = 'zh-CN'
 
 const i18n = createI18n({
   legacy: false,
-  locale: savedLocale,
+  locale: MAIN_LOCALE,
   fallbackLocale: BUILT_IN_DEFAULT,
   globalInjection: true,
   pluralRules,
@@ -189,6 +174,7 @@ export function seedEmbedLocaleMessages(
 let languageSwitchSeq = 0
 
 export async function setI18nLanguage(rawLocale: string): Promise<SupportedMainLocale> {
+  if (isMainAppPage()) return initI18n()
   const seq = ++languageSwitchSeq
   const target = await loadLocaleMessages(rawLocale)
   if (seq !== languageSwitchSeq) {
@@ -203,7 +189,7 @@ let bootstrapPromise: Promise<SupportedMainLocale> | null = null
 
 export function initI18n(): Promise<SupportedMainLocale> {
   if (!bootstrapPromise) {
-    const active = normalizeMainLocale(i18n.global.locale.value || savedLocale)
+    const active = isEmbedSurface() ? i18n.global.locale.value : MAIN_LOCALE
     const task = loadLocaleMessages(active)
       .then((loaded) => {
         i18n.global.locale.value = loaded
@@ -227,7 +213,7 @@ watch(
   },
 )
 
-if (typeof window !== 'undefined' && !isEmbedSurface()) {
+if (isMainAppPage()) {
   void initI18n().catch((err) => {
     console.warn('[WeKnora] Initial locale bundle failed to preload; will retry on bootstrap:', err)
   })

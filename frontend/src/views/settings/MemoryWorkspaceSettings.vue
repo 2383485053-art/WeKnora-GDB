@@ -51,7 +51,7 @@
         </div>
       </div>
 
-      <div v-if="config.enabled && config.write_mode === 'auto'" class="setting-row">
+      <div v-if="authStore.isSystemAdmin && config.enabled && config.write_mode === 'auto'" class="setting-row">
         <div class="setting-info">
           <label>{{ t('memoryWorkspaceSettings.extractModelLabel') }}</label>
           <p class="desc">{{ t('memoryWorkspaceSettings.extractModelDescription') }}</p>
@@ -113,7 +113,7 @@
         </div>
       </div>
 
-      <div v-if="config.enabled && config.vector_recall" class="setting-row">
+      <div v-if="authStore.isSystemAdmin && config.enabled && config.vector_recall" class="setting-row">
         <div class="setting-info">
           <label>{{ t('memoryWorkspaceSettings.embeddingModelLabel') }}</label>
           <p class="desc">{{ t('memoryWorkspaceSettings.embeddingModelDescription') }}</p>

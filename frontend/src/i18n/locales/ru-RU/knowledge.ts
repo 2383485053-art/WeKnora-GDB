@@ -107,8 +107,8 @@ export default {
           desc: 'Конвертер Microsoft MarkItDown (PDF/Office/HTML и др.)'
         },
         weknoracloud: {
-          name: 'GoldenDB FAQ Cloud',
-          desc: 'Парсинг документов через GoldenDB FAQ Cloud'
+          name: 'Agent智能防火墙 Cloud',
+          desc: 'Парсинг документов через Agent智能防火墙 Cloud'
         },
         paddleocr_vl_cloud: {
           name: 'PaddleOCR-VL Cloud',
@@ -884,7 +884,7 @@ export default {
       systemActor: 'Система',
       actorWithAPIKey: '{actor} · API Key · {name}',
       actorAPIKey: 'API Key · {name}',
-      viaAssistant: 'Через ассистента GoldenDB FAQ',
+      viaAssistant: 'Через ассистента Agent智能防火墙',
       knowledgeBase: 'База знаний',
       countItems: '{count} элем.',
       titleWithCount: '{title} и ещё {count}',

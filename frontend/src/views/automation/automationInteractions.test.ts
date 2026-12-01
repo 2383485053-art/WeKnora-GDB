@@ -28,6 +28,7 @@ function setup(t: TestContext, file: string, api: Record<string, unknown>, props
     'tdesign-vue-next': { MessagePlugin: { success() {}, error() {}, warning() {} } },
     '@/api/automation': api,
     '@/api/assistant': { ASSISTANT_ACCESS_LEVELS: ['read_only', 'confirm', 'auto_write'] },
+    '@/stores/auth': { useAuthStore: () => ({ hasRole: (role: string) => role === 'contributor' }) },
     '@/stores/ui': { useUIStore: () => ({ openSettings() {} }) },
     '@/utils/automationSchedule': schedule,
     '@/composables/useModalShell': { useModalShell: () => ({ markClean() {}, requestClose() {} }) },
@@ -72,6 +73,15 @@ test('run analysis targets the chosen run and compares only earlier successful r
   assert.equal(actions[1].disabled, false)
   vm.runs = [run]
   assert.equal(vm.runAssistantActions(run)[1].disabled, true)
+})
+
+test('both automation creation buttons require the contributor role', async t => {
+  const { vm, render } = setup(t, './AutomationList.vue', { listAutomations: async () => ({ data: [] }) }, {})
+  await flush()
+  const creationButtons = () => nodes(render()).filter(node => node.props?.onClick === vm.startCreate)
+  assert.equal(creationButtons().length, 2)
+  vm.authStore.hasRole = () => false
+  assert.equal(creationButtons().length, 0)
 })
 
 test('assistant mutations refresh the automation list and open detail without replacing an editor draft', async t => {

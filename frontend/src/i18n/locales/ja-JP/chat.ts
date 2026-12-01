@@ -338,7 +338,7 @@ export default {
     }
   },
   createChat: {
-    title: 'こんにちは、GoldenDB FAQです。あなたのナレッジを、すぐそばに',
+    title: 'こんにちは、Agent智能防火墙です。あなたのナレッジを、すぐそばに',
     newSessionTitle: '新しいセッション',
     openProject: 'プロジェクトを選択',
     clearProject: '解除',

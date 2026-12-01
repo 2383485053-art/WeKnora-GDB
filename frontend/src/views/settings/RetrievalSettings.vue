@@ -84,8 +84,8 @@
     </div>
     <div v-show="activeTab === 'rerank'" id="retrieval-panel-rerank" role="tabpanel" aria-labelledby="retrieval-tab-rerank">
       <div class="settings-group">
-        <!-- Rerank Model -->
-        <div class="setting-item">
+        <!-- Rerank Model（GoldenDB 定制:仅系统管理员可见模型选择） -->
+        <div v-if="authStore.isSystemAdmin" class="setting-item">
           <div class="setting-label">
             <span>{{ t('retrievalSettings.rerankModelLabel') }} <span class="required-mark">*</span></span>
           </div>

@@ -29,7 +29,10 @@ conversation:
     max_input_chars: 8192
     repeat_penalty: 1.0
     temperature: 0.3
-    max_completion_tokens: 4096
+    # Also the completion budget of the KB-QA chat path (session_knowledge_qa
+    # borrows Summary.MaxCompletionTokens); thinking models burn 4k on
+    # reasoning alone and stream zero answer text.
+    max_completion_tokens: 12288
     no_match_prefix: |-
       <think>
       </think>
