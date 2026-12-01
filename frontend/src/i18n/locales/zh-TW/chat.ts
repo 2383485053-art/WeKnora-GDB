@@ -362,7 +362,7 @@ export default {
     attachmentStillProcessing: '附件 {name} 仍在解析，請稍候'
   },
   createChat: {
-    title: 'Hi，我是 WeKnora，讓你的知識觸手可及',
+    title: 'Hi，我是GoldenDB FAQ，為你解答關於goldendb的一切',
     newSessionTitle: '新會話',
     openProject: '選擇專案',
     clearProject: '取消綁定',

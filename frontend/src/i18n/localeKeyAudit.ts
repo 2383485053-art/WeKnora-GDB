@@ -129,6 +129,8 @@ const EXTRA_PREFIXES = [
 
 /** Keys that must survive pruning even when static analysis misses them. */
 export const CRITICAL_LOCALE_KEYS = [
+  'assistant.starters.formats',
+  'agentStream.hostApproval.titleDenied',
   'newUserGuide.steps.welcome.title',
   'contextualGuide.kbList.steps.create.title',
   'tenantMember.audit.action.rbac.member_added',
